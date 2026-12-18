@@ -1,0 +1,19 @@
+# Secrets & backups — NEVER commit
+*.sql
+*.sql.gz
+*.tar.gz
+*.key
+*.pem
+*.env
+.env
+ansible/.vault_pass
+
+# Generated/raw scan outputs (redact before publishing if needed)
+reports/**/raw/
+*.log
+
+# OS junk
+.DS_Store
+
+# Compliance datastream (download separately, see docs)
+compliance/
