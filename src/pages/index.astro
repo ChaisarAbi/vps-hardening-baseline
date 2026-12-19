@@ -5,10 +5,10 @@ import { getCollection } from 'astro:content';
 const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
 const done = lessons.filter(l => l.data.status === 'complete').length;
 ---
-<Base title="Linux Server Hardening — Learning Journey">
+<Base title="VPS Hardening Baseline — Ubuntu 24.04">
   <section class="hero">
     <p class="kicker">aventra.my.id</p>
-    <h1>Linux Server Hardening<br /><span class="accent">Learning Journey</span></h1>
+    <h1>VPS Hardening Baseline<br /><span class="accent">Ubuntu 24.04 · Live</span></h1>
     <p class="lead">
       A live VPS, hardened one lesson at a time — with evidence. Every change is measured
       with OpenSCAP and Lynis before and after, committed to Git, and explained so it can
