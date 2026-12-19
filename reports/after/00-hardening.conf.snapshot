@@ -1,0 +1,16 @@
+# SSH Hardening - managed manually
+# Managed as part of vps-hardening-baseline project
+# Week 1 Day 2 - Initial hardening
+
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+MaxSessions 4
+X11Forwarding no
+AllowTcpForwarding no
+AllowAgentForwarding no
+LogLevel VERBOSE
+ClientAliveInterval 300
+ClientAliveCountMax 12
+PermitEmptyPasswords no
