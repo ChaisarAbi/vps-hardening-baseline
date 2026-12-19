@@ -9,12 +9,14 @@ export async function getStaticPaths() {
 
 const { lesson } = Astro.props;
 const { Content } = await render(lesson);
+const GITHUB_EDIT = `https://github.com/ChaisarAbi/Journey/blob/main/src/content/lessons/${lesson.id}.md`;
 ---
 <Base title={lesson.data.title} description={lesson.data.description}>
   <article>
     <p class="meta">
       {lesson.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
       · <span class="badge" data-status={lesson.data.status}>{lesson.data.status}</span>
+      · <a class="gh-link" href={GITHUB_EDIT} target="_blank" rel="noopener">View source on GitHub ↗</a>
     </p>
     <h1>{lesson.data.title}</h1>
     <Content />
@@ -26,4 +28,5 @@ const { Content } = await render(lesson);
   .badge { font-size: 0.7rem; font-family: ui-monospace, monospace; border: 1px solid var(--border); border-radius: 99px; padding: 0.1rem 0.55rem; color: var(--muted); }
   .badge[data-status="complete"] { color: var(--accent); border-color: var(--accent); }
   .badge[data-status="in-progress"] { color: var(--warn); border-color: var(--warn); }
+  .gh-link { font-size: 0.8rem; font-family: ui-monospace, monospace; }
 </style>

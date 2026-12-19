@@ -9,12 +9,14 @@ export async function getStaticPaths() {
 
 const { scenario } = Astro.props;
 const { Content } = await render(scenario);
+const GITHUB_EDIT = `https://github.com/ChaisarAbi/Journey/blob/main/src/content/scenarios/${scenario.id}.md`;
 ---
 <Base title={scenario.data.title} description={scenario.data.description}>
   <article>
     <p class="meta">
       {scenario.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
       · <span class="tags">{scenario.data.tags.map((t) => `#${t}`).join(' ')}</span>
+      · <a class="gh-link" href={GITHUB_EDIT} target="_blank" rel="noopener">View source on GitHub ↗</a>
     </p>
     <h1>{scenario.data.title}</h1>
     <Content />
@@ -24,4 +26,5 @@ const { Content } = await render(scenario);
 <style>
   .meta { color: var(--muted); font-size: 0.9rem; }
   .tags { color: var(--accent2); font-family: ui-monospace, monospace; font-size: 0.78rem; }
+  .gh-link { font-size: 0.8rem; font-family: ui-monospace, monospace; }
 </style>
