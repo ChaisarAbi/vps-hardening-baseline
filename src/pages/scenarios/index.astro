@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const scenarios = (await getCollection('scenarios')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Scenarios">
+  <h1>Scenarios</h1>
+  <p class="muted">
+    Lessons teach the concepts. Scenarios stress-test them — attack replays, self-inflicted
+    breakage, triage judgment calls, and real deployments on the live server.
+  </p>
+  <ul class="scenario-list">
+    {scenarios.map((s) => (
+      <li>
+        <a href={`/scenarios/${s.id}`}>
+          <span class="scenario-title">{s.data.title}</span>
+          <span class="meta">{s.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          <span class="scenario-desc">{s.data.description}</span>
+          <span class="tags">{s.data.tags.map((t) => `#${t}`).join(' ')}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .muted { color: var(--muted); }
+  .scenario-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  .scenario-list a { display: block; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; }
+  .scenario-list a:hover { text-decoration: none; border-color: var(--accent2); }
+  .scenario-title { font-weight: 600; color: var(--text); }
+  .scenario-desc { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.8rem; display: block; }
+  .tags { display: block; color: var(--accent2); font-size: 0.78rem; font-family: ui-monospace, monospace; margin-top: 0.35rem; }
+</style>

@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+const done = lessons.filter(l => l.data.status === 'complete').length;
+---
+<Base title="Linux Server Hardening — Learning Journey">
+  <section class="hero">
+    <p class="kicker">aventra.my.id</p>
+    <h1>Linux Server Hardening<br /><span class="accent">Learning Journey</span></h1>
+    <p class="lead">
+      A live VPS, hardened one lesson at a time — with evidence. Every change is measured
+      with OpenSCAP and Lynis before and after, committed to Git, and explained so it can
+      survive an interview with no notes.
+    </p>
+    <div class="cta">
+      <a class="btn" href="/lessons">Read the lessons</a>
+      <a class="btn ghost" href="/scenarios">Attack & incident scenarios</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Latest lessons</h2>
+    <ul class="lesson-list">
+      {lessons.slice(0, 3).map((l) => (
+        <li>
+          <a href={`/lessons/${l.id}`}>
+            <span class="lesson-title">{l.data.title}</span>
+            <span class="badge" data-status={l.data.status}>{l.data.status}</span>
+            <span class="lesson-desc">{l.data.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Scenarios — where the lessons get stress-tested</h2>
+    <ul class="lesson-list">
+      <li>
+        <a href="/scenarios/scenario-1-bot-attacks-ssh">
+          <span class="lesson-title">A Bot Finds Our Server</span>
+          <span class="lesson-desc">Minute-by-minute brute-force replay: what the bot sees, what it tries, and which layer stops it each time.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/scenarios/scenario-2-self-lockout">
+          <span class="lesson-title">22:47: I Broke My Own SSH Config</span>
+          <span class="lesson-desc">A typo, a skipped <code>sshd -t</code>, and recovery through the provider console.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/scenarios/scenario-3-scap-triage">
+          <span class="lesson-title">The 130 Fails That Weren't All Real</span>
+          <span class="lesson-desc">Three identical-looking <code>fail</code> rows needing three different responses: fix, skip, accept.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/scenarios/scenario-4-deploy-site">
+          <span class="lesson-title">Deploying This Site Without Breaking the Webapp</span>
+          <span class="lesson-desc">One Nginx, two hostnames, scoped deploy keys — the recursive hardening scenario.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How this works</h2>
+    <p>
+      Every lesson follows the same discipline: <strong>measure → change → verify → document</strong>.
+      Baselines are recorded first ({done}/{lessons.length} lessons complete so far), changes are
+      reversible, and nothing is disabled until the safe path is proven — like testing SSH logins
+      from a second session before closing password auth.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 2.5rem 0 1.5rem; }
+  .kicker { color: var(--accent); font-family: ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; }
+  .accent { color: var(--accent); }
+  .lead { color: var(--muted); max-width: 620px; font-size: 1.1rem; }
+  .cta { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+  .btn { background: var(--accent); color: #0d1117; font-weight: 600; padding: 0.6rem 1.2rem; border-radius: 8px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
+  .btn.ghost { background: transparent; color: var(--accent2); border: 1px solid var(--border); }
+  .lesson-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  .lesson-list a { display: block; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; }
+  .lesson-list a:hover { text-decoration: none; border-color: var(--accent2); }
+  .lesson-title { font-weight: 600; color: var(--text); margin-right: 0.6rem; }
+  .lesson-desc { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 0.35rem; }
+  .badge { font-size: 0.7rem; font-family: ui-monospace, monospace; border: 1px solid var(--border); border-radius: 99px; padding: 0.1rem 0.55rem; color: var(--muted); vertical-align: middle; }
+  .badge[data-status="complete"] { color: var(--accent); border-color: var(--accent); }
+  .badge[data-status="in-progress"] { color: var(--warn); border-color: var(--warn); }
+</style>
+

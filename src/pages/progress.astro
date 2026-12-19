@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Progress">
+  <h1>Progress</h1>
+  <p class="muted">Measured, not vibes. Baselines from Day 1 and the targets we're working toward.</p>
+
+  <h2>OpenSCAP — CIS Ubuntu 24.04 Level 1 Server</h2>
+  <div class="metric">
+    <div class="metric-row">
+      <span class="metric-label">Baseline fails</span>
+      <span class="metric-value">130</span>
+    </div>
+    <div class="bar"><div class="bar-fill" style="width: 100%"></div></div>
+    <div class="metric-row">
+      <span class="metric-label">Current</span>
+      <span class="metric-value current">— measuring after Lesson 3</span>
+    </div>
+    <div class="bar"><div class="bar-fill target" style="width: 0%"></div></div>
+    <div class="metric-row">
+      <span class="metric-label">Target range</span>
+      <span class="metric-value target-text">60–80 (rest = documented accepted risk)</span>
+    </div>
+  </div>
+
+  <h2>Lynis hardening index</h2>
+  <div class="metric">
+    <div class="metric-row">
+      <span class="metric-label">Baseline</span>
+      <span class="metric-value">61</span>
+    </div>
+    <div class="bar"><div class="bar-fill" style="width: 61%"></div></div>
+    <div class="metric-row">
+      <span class="metric-label">Target range</span>
+      <span class="metric-value target-text">75–85</span>
+    </div>
+  </div>
+
+  <h2>Completed lessons</h2>
+  <ul>
+    <li>✅ Lesson 1 — OpenSCAP compliance scanning (baseline: 130 fails, index 61)</li>
+    <li>✅ Lesson 2 — SSH hardening with zero-lockout rollout</li>
+    <li>🚧 Lesson 3 — UFW firewall (in progress)</li>
+  </ul>
+
+  <blockquote>
+    The goal is not zero fails. A fail that can't be fixed without breaking the system is
+    documented as <strong>accepted risk</strong> — a deliberate engineering decision, not an oversight.
+  </blockquote>
+</Base>
+
+<style>
+  .muted { color: var(--muted); }
+  .metric { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 0.75rem 0 1.5rem; }
+  .metric-row { display: flex; justify-content: space-between; margin: 0.5rem 0; }
+  .metric-label { color: var(--muted); }
+  .metric-value { font-weight: 700; font-family: ui-monospace, monospace; }
+  .bar { height: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; margin: 0.35rem 0 0.75rem; }
+  .bar-fill { height: 100%; background: var(--accent2); }
+  .bar-fill.target { background: var(--accent); }
+  .target-text { color: var(--accent); }
+</style>

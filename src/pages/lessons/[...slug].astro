@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.map((lesson) => ({ params: { slug: lesson.id }, props: { lesson } }));
+}
+
+const { lesson } = Astro.props;
+const { Content } = await render(lesson);
+---
+<Base title={lesson.data.title} description={lesson.data.description}>
+  <article>
+    <p class="meta">
+      {lesson.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+      · <span class="badge" data-status={lesson.data.status}>{lesson.data.status}</span>
+    </p>
+    <h1>{lesson.data.title}</h1>
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .badge { font-size: 0.7rem; font-family: ui-monospace, monospace; border: 1px solid var(--border); border-radius: 99px; padding: 0.1rem 0.55rem; color: var(--muted); }
+  .badge[data-status="complete"] { color: var(--accent); border-color: var(--accent); }
+  .badge[data-status="in-progress"] { color: var(--warn); border-color: var(--warn); }
+</style>

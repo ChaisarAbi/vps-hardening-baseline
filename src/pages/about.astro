@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About">
+  <h1>About this journey</h1>
+  <p>
+    This site documents a Linux server hardening journey, run live on a real VPS that hosts a
+    real web application. No lab VMs, no canned exercises — every change has consequences, so
+    every change is measured, reversible, and documented.
+  </p>
+
+  <h2>The method</h2>
+  <ol>
+    <li><strong>Measure first.</strong> OpenSCAP (CIS Ubuntu 24.04 Level 1 Server) and Lynis establish the baseline before anything changes.</li>
+    <li><strong>Change safely.</strong> Backups, syntax checks, effective-config verification, and a zero-lockout protocol (test in a second session before closing the first door).</li>
+    <li><strong>Verify.</strong> <code>sshd -T</code>, <code>ufw status</code>, re-scans — trust the effective state, not the config files.</li>
+    <li><strong>Document.</strong> Before/after numbers, config snapshots, and accepted-risk decisions committed to Git.</li>
+  </ol>
+
+  <h2>Why aventra.my.id?</h2>
+  <p>
+    The site itself is part of the lesson: it's served from the same hardened VPS, over Nginx
+    with TLS and strict security headers — the setup you'd want an interviewer to poke at.
+  </p>
+</Base>
+
+<style>
+  p, li { color: var(--text); max-width: 640px; }
+</style>
