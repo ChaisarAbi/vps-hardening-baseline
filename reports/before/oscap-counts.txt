@@ -1,0 +1,6 @@
+Total rules: 464
+pass            167
+fail            130
+notselected     108
+notapplicable   52
+notchecked      7

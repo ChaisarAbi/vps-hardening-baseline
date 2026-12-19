@@ -1,0 +1,5 @@
+root:0:/root:/bin/bash
+nobody:65534:/nonexistent:/usr/sbin/nologin
+dev:1000:/home/dev:/bin/bash
+goad:1001:/home/goad:/bin/bash
+secops:1002:/home/secops:/bin/bash
