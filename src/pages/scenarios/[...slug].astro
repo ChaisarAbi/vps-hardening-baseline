@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const scenarios = await getCollection('scenarios');
+  return scenarios.map((scenario) => ({ params: { slug: scenario.id }, props: { scenario } }));
+}
+
+const { scenario } = Astro.props;
+const { Content } = await render(scenario);
+const GITHUB_EDIT = `https://github.com/ChaisarAbi/vps-hardening-baseline/blob/main/src/content/scenarios/${scenario.id}.md`;
+---
+<Base title={scenario.data.title} description={scenario.data.description}>
+  <article>
+    <p class="meta">
+      {scenario.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+      · <span class="tags">{scenario.data.tags.map((t) => `#${t}`).join(' ')}</span>
+      · <a class="gh-link" href={GITHUB_EDIT} target="_blank" rel="noopener">View source on GitHub ↗</a>
+    </p>
+    <h1>{scenario.data.title}</h1>
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .tags { color: var(--accent2); font-family: ui-monospace, monospace; font-size: 0.78rem; }
+  .gh-link { font-size: 0.8rem; font-family: ui-monospace, monospace; }
+</style>
