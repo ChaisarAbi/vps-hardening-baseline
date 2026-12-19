@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
 const { scenario } = Astro.props;
 const { Content } = await render(scenario);
-const GITHUB_EDIT = `https://github.com/ChaisarAbi/Journey/blob/main/src/content/scenarios/${scenario.id}.md`;
+const GITHUB_EDIT = `https://github.com/ChaisarAbi/vps-hardening-baseline/blob/main/src/content/scenarios/${scenario.id}.md`;
 ---
 <Base title={scenario.data.title} description={scenario.data.description}>
   <article>

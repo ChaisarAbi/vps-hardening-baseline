@@ -21,7 +21,7 @@ why it's documented error-first.
 ## What we built
 
 ```text
-GitHub repo (ChaisarAbi/Journey)
+GitHub repo (ChaisarAbi/vps-hardening-baseline)
   └─ push to main
       └─ GitHub Actions: npm ci → astro build → rsync dist/ to VPS
           └─ /var/www/aventra (deploy:www-data)
