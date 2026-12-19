@@ -2,7 +2,7 @@
 title: "Lesson 3 — UFW Firewall"
 description: "Default-deny inbound, allow-list the ports the server actually needs, and make the rules survive a reboot."
 date: 2026-12-19
-status: complete
+status: in-progress
 tags: [ufw, firewall, networking, incident-response]
 order: 3
 ---

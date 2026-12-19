@@ -1,11 +1,14 @@
 ---
-title: "Lesson 4 — Deploying the Documentation Site (Live Session)"
-description: "From empty domain to a live, hardened, auto-deploying website on the same VPS it documents — including every error we hit and how each was diagnosed."
+title: "Scenario 5 — Deploying the Documentation Site (Live Session)"
+description: "PR work, not a hardening lesson: from empty domain to a live, hardened, auto-deploying website on the same VPS — including every error we hit and how each was diagnosed."
 date: 2026-12-20
-status: complete
 tags: [astro, nginx, certbot, github-actions, deployment, incident-response]
-order: 4
+order: 5
 ---
+
+> **Note for the mentor:** this is a *deployment/PR deliverable*, not part of the hardening
+> curriculum (Lessons 1–7). It's included as a scenario because the incident narrative is
+> good assessment material. The hardening curriculum resumes at **Lesson 3 — UFW Firewall**.
 
 ## What this session was
 

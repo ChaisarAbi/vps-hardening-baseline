@@ -36,11 +36,15 @@ import Base from '../layouts/Base.astro';
     </div>
   </div>
 
-  <h2>Completed lessons</h2>
-  <ul>
-    <li>✅ Lesson 1 — OpenSCAP compliance scanning (baseline: 130 fails, index 61)</li>
+  <h2>Curriculum — where we are</h2>
+  <ul class="curriculum">
+    <li>✅ Lesson 1 — OpenSCAP baseline (<code>130 fails</code>, Lynis <code>61</code>)</li>
     <li>✅ Lesson 2 — SSH hardening with zero-lockout rollout</li>
-    <li>🚧 Lesson 3 — UFW firewall (in progress)</li>
+    <li>🚧 Lesson 3 — UFW firewall (next — goes live after the PR)</li>
+    <li>⬜ Lesson 4 — unattended-upgrades / auditd / sysctl</li>
+    <li>⬜ Lesson 5 — Backups</li>
+    <li>⬜ Lesson 6 — Postflight re-scan + comparison</li>
+    <li>⬜ Lesson 7 — Ansible automation</li>
   </ul>
 
   <blockquote>
@@ -59,4 +63,7 @@ import Base from '../layouts/Base.astro';
   .bar-fill { height: 100%; background: var(--accent2); }
   .bar-fill.target { background: var(--accent); }
   .target-text { color: var(--accent); }
+  .curriculum { list-style: none; padding: 0; }
+  .curriculum li { padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+  .curriculum li:last-child { border-bottom: none; }
 </style>
